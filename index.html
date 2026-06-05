@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing & Onboarding - Site Jaine</title>
+    <!-- Google Fonts: Inter for clean UI, Playfair Display for elegant headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background visual decorations -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-accent">Jaine</span> Briefing
+            </div>
+            <button id="btn-admin-toggle" class="btn-secondary btn-sm" aria-label="Painel de Controle do Desenvolvedor">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Painel Admin</span>
+            </button>
+        </header>
+
+        <!-- MAIN CONTENT SWITCHER -->
+        <main class="content-box glass-panel">
+            
+            <!-- 1. WELCOME SCREEN -->
+            <section id="screen-welcome" class="screen active">
+                <div class="welcome-hero">
+                    <h1 class="font-serif">Vamos criar o site perfeito para o seu salão</h1>
+                    <p class="subtitle">Bem-vinda! Este é o nosso portal de briefing. Aqui você nos conta sobre seu salão, seu estilo e nos envia suas fotos favoritas para criarmos um site incrível e sob medida.</p>
+                    
+                    <div class="welcome-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">✨</div>
+                            <h3>Conte-nos seu estilo</h3>
+                            <p>Escolha cores, fontes e a vibe que mais combinam com você.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📸</div>
+                            <h3>Envie suas fotos</h3>
+                            <p>Arraste fotos dos seus trabalhos de unha/estética e do seu espaço.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💬</div>
+                            <h3>Tudo em minutos</h3>
+                            <p>Ao finalizar, tudo é salvo e enviado direto no nosso WhatsApp.</p>
+                        </div>
+                    </div>
+
+                    <button id="btn-start-briefing" class="btn-primary btn-lg">
+                        <span>Começar Briefing</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. WIZARD SCREEN (STEPPER) -->
+            <section id="screen-wizard" class="screen">
+                <!-- Stepper Progress Bar -->
+                <div class="stepper-progress-wrapper">
+                    <div class="stepper-steps">
+                        <div class="step-indicator active" data-step="1">
+                            <span class="step-num">1</span>
+                            <span class="step-label">Identificação</span>
+                        </div>
+                        <div class="step-indicator" data-step="2">
+                            <span class="step-num">2</span>
+                            <span class="step-label">Serviços</span>
+                        </div>
+                        <div class="step-indicator" data-step="3">
+                            <span class="step-num">3</span>
+                            <span class="step-label">Identidade</span>
+                        </div>
+                        <div class="step-indicator" data-step="4">
+                            <span class="step-num">4</span>
+                            <span class="step-label">Fotos & Conteúdo</span>
+                        </div>
+                        <div class="step-indicator" data-step="5">
+                            <span class="step-num">5</span>
+                            <span class="step-label">Finalizar</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="wizard-progress-bar" class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Step Contents -->
+                <form id="briefing-form" autocomplete="off" onsubmit="return false;">
+                    
+                    <!-- STEP 1: Basic Info -->
+                    <div class="step-content active" data-step="1">
+                        <h2 class="step-title font-serif">Sobre Você e Seu Salão</h2>
+                        <p class="step-subtitle">Primeiro, vamos preencher os detalhes fundamentais para entrar em contato.</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="salon-name">Nome do Salão/Marca *</label>
+                                <input type="text" id="salon-name" required placeholder="Ex: Studio Jaine Nail Designer">
+                                <span class="error-msg" id="err-salon-name">Por favor, informe o nome do salão.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="owner-name">Nome da Proprietária *</label>
+                                <input type="text" id="owner-name" required placeholder="Ex: Jaine Silva">
+                                <span class="error-msg" id="err-owner-name">Por favor, informe o nome da proprietária.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="owner-whatsapp">WhatsApp para Contato *</label>
+                                <input type="tel" id="owner-whatsapp" required placeholder="Ex: (11) 99999-9999">
+                                <span class="error-msg" id="err-owner-whatsapp">Por favor, informe o WhatsApp.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="salon-instagram">Instagram do Salão (opcional)</label>
+                                <input type="text" id="salon-instagram" placeholder="Ex: @jaine_nails">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width mt-4">
+                            <label for="salon-schedule">Horário de Funcionamento (ex: Terça a Sábado das 9h às 19h)</label>
+                            <input type="text" id="salon-schedule" placeholder="Ex: Terça a Sábado, das 09:00 às 18:00">
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Services & Details -->
+                    <div class="step-content" data-step="2">
+                        <h2 class="step-title font-serif">Serviços & Diferenciais</h2>
+                        <p class="step-subtitle">Quais são os principais tratamentos e serviços oferecidos no seu salão?</p>
+
+                        <div class="form-group">
+                            <label>Selecione tudo o que você oferece:</label>
+                            <div class="checkbox-chips-grid">
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Manicure Simples">
+                                    <span class="chip-text">Manicure Simples</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Pedicure Simples">
+                                    <span class="chip-text">Pedicure Simples</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Alongamento em Gel">
+                                    <span class="chip-text">Alongamento em Gel</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Alongamento em Fibra de Vidro">
+                                    <span class="chip-text">Alongamento em Fibra</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Esmaltação em Gel">
+                                    <span class="chip-text">Esmaltação em Gel</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Blindagem de Unhas">
+                                    <span class="chip-text">Blindagem / Banho de Gel</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Nail Art / Decorações">
+                                    <span class="chip-text">Nail Art Artística</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Alongamento de Cílios">
+                                    <span class="chip-text">Alongamento de Cílios</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Design de Sobrancelha">
+                                    <span class="chip-text">Design de Sobrancelha</span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" name="services" value="Depilação">
+                                    <span class="chip-text">Depilação</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-grid mt-4">
+                            <div class="form-group">
+                                <label for="booking-type">Como a cliente agenda hoje? *</label>
+                                <select id="booking-type">
+                                    <option value="WhatsApp">Mandando mensagem direta no WhatsApp</option>
+                                    <option value="Sistema de Agendamento">Uso um sistema de agendamento online (ex: Booksy, Avec)</option>
+                                    <option value="Ambos">Ambos (sistema e mensagem)</option>
+                                    <option value="WhatsApp Direto">Quero que o site tenha um botão direto pro meu WhatsApp</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="booking-link">Link do sistema de agendamento (se houver)</label>
+                                <input type="url" id="booking-link" placeholder="Ex: https://booksy.com/seu-salao">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width mt-4">
+                            <label for="salon-description">Qual o seu grande diferencial? O que suas clientes mais elogiam? *</label>
+                            <textarea id="salon-description" rows="3" required placeholder="Ex: Prezo pela saúde e naturalidade das unhas naturais, uso produtos hipoalergênicos e ofereço um cafezinho com atendimento super personalizado..."></textarea>
+                            <span class="error-msg" id="err-salon-description">Por favor, conte um pouco sobre o diferencial do salão.</span>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Identity & Aesthetics -->
+                    <div class="step-content" data-step="3">
+                        <h2 class="step-title font-serif">Identidade & Visual</h2>
+                        <p class="step-subtitle">Defina o estilo visual e a "cara" que você imagina para o site.</p>
+
+                        <div class="form-group">
+                            <label>Escolha uma Paleta de Cores de Preferência:</label>
+                            <div class="palette-grid">
+                                <div class="palette-card active" data-palette="Pastel Elegante (Rosa/Dourado)">
+                                    <div class="palette-swatches">
+                                        <span style="background-color: #F8D7DA;"></span>
+                                        <span style="background-color: #FCE8E6;"></span>
+                                        <span style="background-color: #D4AF37;"></span>
+                                        <span style="background-color: #4A3C31;"></span>
+                                    </div>
+                                    <h4>Rosa Pastel & Dourado</h4>
+                                    <p>Suave, feminino, luxuoso e aconchegante.</p>
+                                </div>
+                                
+                                <div class="palette-card" data-palette="Chic Escuro (Dark/Gold)">
+                                    <div class="palette-swatches">
+                                        <span style="background-color: #1A1A1A;"></span>
+                                        <span style="background-color: #E2C799;"></span>
+                                        <span style="background-color: #F5EFE6;"></span>
+                                        <span style="background-color: #333333;"></span>
+                                    </div>
+                                    <h4>Dark Modern & Gold</h4>
+                                    <p>Chique, elegante, premium e exclusivo.</p>
+                                </div>
+
+                                <div class="palette-card" data-palette="Clean Nude">
+                                    <div class="palette-swatches">
+                                        <span style="background-color: #EFEBE9;"></span>
+                                        <span style="background-color: #D7CCC8;"></span>
+                                        <span style="background-color: #5D4037;"></span>
+                                        <span style="background-color: #FBFBFB;"></span>
+                                    </div>
+                                    <h4>Nude Minimalista</h4>
+                                    <p>Clean, orgânico, focado em estética natural.</p>
+                                </div>
+
+                                <div class="palette-card" data-palette="Glam Pink (Vibrante)">
+                                    <div class="palette-swatches">
+                                        <span style="background-color: #E91E63;"></span>
+                                        <span style="background-color: #F8BBD0;"></span>
+                                        <span style="background-color: #212121;"></span>
+                                        <span style="background-color: #FFFFFF;"></span>
+                                    </div>
+                                    <h4>Pink Vibrante & Glamour</h4>
+                                    <p>Marcante, moderno, alegre e com muita atitude.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid mt-4">
+                            <div class="form-group">
+                                <label>Qual o estilo de fontes preferido?</label>
+                                <div class="font-choices">
+                                    <label class="font-choice-card active" data-font="Clássico & Elegante (Serif)">
+                                        <input type="radio" name="fontStyle" value="Clássico & Elegante (Serif)" checked>
+                                        <div class="font-choice-preview font-serif-demo">Playfair Display</div>
+                                        <span>Clássico & Elegante</span>
+                                    </label>
+                                    <label class="font-choice-card" data-font="Clean & Moderno (Sans)">
+                                        <input type="radio" name="fontStyle" value="Clean & Moderno (Sans)">
+                                        <div class="font-choice-preview font-sans-demo">Inter / Helvetica</div>
+                                        <span>Clean & Moderno</span>
+                                    </label>
+                                    <label class="font-choice-card" data-font="Sofisticado & Impactante (Bold)">
+                                        <input type="radio" name="fontStyle" value="Sofisticado & Impactante (Bold)">
+                                        <div class="font-choice-preview font-display-demo">Playfair Bold</div>
+                                        <span>Sofisticado & Impactante</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="salon-vibe">Qual sensação a cliente deve ter ao entrar no site? *</label>
+                                <select id="salon-vibe">
+                                    <option value="Luxo e Exclusividade">"Estou entrando em um salão super chique e exclusivo"</option>
+                                    <option value="Bem-estar e Acolhimento">"Sinto calma, acolhimento e profissionalismo de spa"</option>
+                                    <option value="Moderno e Antenado">"É um estúdio prático, antenado e com designs incríveis"</option>
+                                    <option value="Caloroso e Familiar">"Me sinto em casa, o atendimento é caloroso e amigável"</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Photos & References -->
+                    <div class="step-content" data-step="4">
+                        <h2 class="step-title font-serif">Fotos do Salão & Trabalhos</h2>
+                        <p class="step-subtitle">Suba fotos das suas unhas finalizadas, do seu espaço ou da sua logo para colocarmos no site.</p>
+
+                        <div class="file-upload-section">
+                            <div class="form-group">
+                                <label>Logotipo do Salão (se tiver)</label>
+                                <div class="drag-drop-zone" id="logo-dropzone">
+                                    <input type="file" id="logo-file" accept="image/*" class="file-input">
+                                    <div class="dropzone-text">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                        <p>Arraste o logo aqui ou <span>clique para buscar</span></p>
+                                        <span class="file-limits">PNG, JPG ou SVG. Máx 3MB</span>
+                                    </div>
+                                    <div class="preview-container" id="logo-preview-container"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fotos dos seus Trabalhos / Espaço * (Suba até 8 fotos)</label>
+                                <div class="drag-drop-zone" id="gallery-dropzone">
+                                    <input type="file" id="gallery-files" accept="image/*" multiple class="file-input">
+                                    <div class="dropzone-text">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                        <p>Arraste as fotos ou <span>clique para buscar</span></p>
+                                        <span class="file-limits">Junte fotos de unhas decoradas, decoração do salão, etc.</span>
+                                    </div>
+                                    <div class="preview-container" id="gallery-preview-container"></div>
+                                </div>
+                                <span class="error-msg" id="err-gallery">Por favor, envie pelo menos 1 foto dos seus trabalhos ou salão.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width mt-4">
+                            <label for="references">Sites ou perfis de Instagram que você gosta e se inspira (opcional)</label>
+                            <input type="text" id="references" placeholder="Ex: www.instagram.com/referencia, www.siteinspiracao.com">
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: Final Review & Download -->
+                    <div class="step-content" data-step="5">
+                        <h2 class="step-title font-serif">Tudo pronto! Vamos enviar?</h2>
+                        <p class="step-subtitle">Revise os dados abaixo antes de gerar o arquivo final do briefing.</p>
+
+                        <div class="review-box">
+                            <div class="review-item">
+                                <strong>Nome do Salão:</strong>
+                                <span id="rev-salon-name">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Proprietária:</strong>
+                                <span id="rev-owner-name">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Contato (WhatsApp):</strong>
+                                <span id="rev-owner-whatsapp">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Serviços selecionados:</strong>
+                                <span id="rev-services">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Estilo de cores selecionado:</strong>
+                                <span id="rev-palette">-</span>
+                            </div>
+                            <div class="review-item">
+                                <strong>Fotos anexadas:</strong>
+                                <span id="rev-photos-count">0 fotos</span>
+                            </div>
+                        </div>
+
+                        <div class="alert-info-box mt-4">
+                            <div class="alert-icon">💡</div>
+                            <div class="alert-text">
+                                <p><strong>Como enviar o briefing para mim?</strong></p>
+                                <p>Ao clicar no botão abaixo, o site fará o download de um arquivo de configuração <strong>(briefing_salao.jaine)</strong> no seu celular ou computador, e em seguida abrirá o WhatsApp.</p>
+                                <p class="highlight-text">Basta você me enviar este arquivo baixado no WhatsApp junto com as fotos de alta qualidade para que eu possa carregar no meu painel!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Navigation Actions -->
+                    <div class="step-navigation-actions">
+                        <button type="button" id="btn-prev-step" class="btn-secondary" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Voltar</span>
+                        </button>
+                        
+                        <button type="button" id="btn-next-step" class="btn-primary">
+                            <span>Avançar</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- 3. SUCCESS SCREEN -->
+            <section id="screen-success" class="screen">
+                <div class="success-container">
+                    <div class="success-icon-animation">
+                        <div class="checkmark-circle">
+                            <div class="checkmark draw"></div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="font-serif">Briefing Concluído com Sucesso!</h1>
+                    <p class="subtitle">Parabéns! O arquivo de preferências <strong>briefing_salao.jaine</strong> foi baixado com sucesso.</p>
+
+                    <div class="instructions-steps">
+                        <div class="instr-step">
+                            <div class="instr-num">1</div>
+                            <p>Abra a conversa do WhatsApp que foi aberta automaticamente (se não abriu, clique no botão abaixo).</p>
+                        </div>
+                        <div class="instr-step">
+                            <div class="instr-num">2</div>
+                            <p>Anexe o arquivo <strong>briefing_salao.jaine</strong> (ele está na sua pasta de Downloads).</p>
+                        </div>
+                        <div class="instr-step">
+                            <div class="instr-num">3</div>
+                            <p>Pronto! Eu vou carregar o arquivo e terei acesso a tudo o que você preencheu.</p>
+                        </div>
+                    </div>
+
+                    <div class="success-actions">
+                        <button id="btn-reopen-whatsapp" class="btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                            <span>Conversar no WhatsApp</span>
+                        </button>
+                        <button id="btn-redownload" class="btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Baixar Arquivo Novamente</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. DEVELOPER ADMIN SCREEN -->
+            <section id="screen-admin" class="screen">
+                <div class="admin-header-row">
+                    <button id="btn-back-to-home" class="btn-text">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span>Voltar para o Início</span>
+                    </button>
+                    <h2 class="font-serif">Painel do Desenvolvedor</h2>
+                </div>
+                
+                <p class="subtitle">Arraste e solte o arquivo <code>.jaine</code> ou <code>.json</code> enviado pela cliente para visualizar as especificações do salão e extrair todas as imagens.</p>
+
+                <!-- File Importer -->
+                <div class="drag-drop-zone admin-importer" id="admin-import-zone">
+                    <input type="file" id="admin-import-file" accept=".jaine,.json" class="file-input">
+                    <div class="dropzone-text">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <p>Importar Arquivo <code>briefing_salao.jaine</code></p>
+                        <span class="file-limits">Clique ou arraste o arquivo recebido por WhatsApp</span>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard View (Initially Hidden) -->
+                <div id="admin-dashboard-view" class="admin-dashboard-results mt-6" style="display: none;">
+                    <div class="admin-dashboard-grid">
+                        
+                        <!-- Col 1: Profile & Aesthetics -->
+                        <div class="dashboard-col">
+                            <div class="dash-card">
+                                <h3>Informações de Contato</h3>
+                                <div class="dash-data-list">
+                                    <div class="dash-data-item">
+                                        <span class="label">Salão:</span>
+                                        <strong id="dash-salon-name">-</strong>
+                                    </div>
+                                    <div class="dash-data-item">
+                                        <span class="label">Proprietária:</span>
+                                        <strong id="dash-owner-name">-</strong>
+                                    </div>
+                                    <div class="dash-data-item">
+                                        <span class="label">WhatsApp:</span>
+                                        <span><a href="#" id="dash-whatsapp-link" target="_blank" class="accent-link"></a></span>
+                                    </div>
+                                    <div class="dash-data-item">
+                                        <span class="label">Instagram:</span>
+                                        <span><a href="#" id="dash-instagram-link" target="_blank" class="accent-link"></a></span>
+                                    </div>
+                                    <div class="dash-data-item">
+                                        <span class="label">Horários:</span>
+                                        <span id="dash-schedule">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dash-card mt-4">
+                                <h3>Identidade Visual Sugerida</h3>
+                                <div class="dash-data-list">
+                                    <div class="dash-data-item">
+                                        <span class="label">Paleta Escolhida:</span>
+                                        <span id="dash-palette-name" style="text-transform: capitalize;">-</span>
+                                    </div>
+                                    <div class="dash-palette-swatches-view mt-2" id="dash-swatches">
+                                        <!-- Will be rendered via JS -->
+                                    </div>
+                                    <div class="dash-data-item mt-3">
+                                        <span class="label">Estilo de Fontes:</span>
+                                        <strong id="dash-font-style">-</strong>
+                                    </div>
+                                    <div class="dash-data-item">
+                                        <span class="label">Vibe/Sensação do Site:</span>
+                                        <span id="dash-vibe">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Col 2: Services & Details -->
+                        <div class="dashboard-col">
+                            <div class="dash-card">
+                                <h3>Serviços Oferecidos</h3>
+                                <div class="tag-cloud" id="dash-services-tags">
+                                    <!-- Rendered via JS -->
+                                </div>
+                            </div>
+
+                            <div class="dash-card mt-4">
+                                <h3>Detalhes de Agendamento</h3>
+                                <div class="dash-data-list">
+                                    <div class="dash-data-item">
+                                        <span class="label">Tipo de Agendamento:</span>
+                                        <strong id="dash-booking-type">-</strong>
+                                    </div>
+                                    <div class="dash-data-item" id="dash-booking-link-row" style="display: none;">
+                                        <span class="label">Link Sistema:</span>
+                                        <a href="#" id="dash-booking-link" target="_blank" class="accent-link">-</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dash-card mt-4">
+                                <h3>Diferenciais e Proposta de Valor</h3>
+                                <blockquote class="dash-quote" id="dash-description">
+                                    -
+                                </blockquote>
+                            </div>
+
+                            <div class="dash-card mt-4" id="dash-references-card">
+                                <h3>Referências e Inspirações</h3>
+                                <p id="dash-references">-</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Logo & File Gallery -->
+                    <div class="dash-card mt-6">
+                        <div class="gallery-header-row">
+                            <h3>Arquivos e Fotos Enviadas</h3>
+                            <button id="btn-download-all-images" class="btn-secondary btn-sm">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                <span>Baixar Todas em ZIP</span>
+                            </button>
+                        </div>
+                        
+                        <div class="logo-gallery-wrapper mt-4">
+                            <div class="logo-admin-view">
+                                <h4>Logotipo Cliente:</h4>
+                                <div id="dash-logo-preview" class="logo-preview-box">
+                                    <span class="no-logo-text">Sem logo anexado</span>
+                                </div>
+                            </div>
+                            
+                            <div class="photos-admin-view">
+                                <h4>Galeria de Fotos:</h4>
+                                <div class="admin-photo-grid" id="dash-photo-grid">
+                                    <!-- Photo cards rendered dynamically with download links -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Jaine Briefing System. Criado para facilitar o onboarding de clientes.</p>
+        </footer>
+    </div>
+
+    <!-- JSZIP for bundling down photos from Base64 inside Admin panel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
